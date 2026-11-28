@@ -67,7 +67,7 @@
     .stamp-btn.clay-btn:hover { background:#c97075; transform:translateY(-2px); }
 
     /* ABOUT */
-    .about-section { background:var(--cream2); padding:4rem 3rem 6.5rem; position:relative; min-height:100vh; display:flex; align-items:center; border-bottom:3px dashed var(--light-sage); }
+    .about-section { background:var(--cream2); padding:4rem 3rem 6.5rem; position:relative; min-height:100vh; display:flex; align-items:center; }
     .about-inner { width:100%; max-width:1000px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; }
     .pinned-card { background:var(--white); padding:2.2rem; border-radius:14px; box-shadow:0 12px 30px rgba(46,71,40,0.12); position:relative; max-width:520px; }
     .fun-facts { display:none; }
@@ -122,8 +122,6 @@
     .section-label::before { content:'✦'; color:var(--clay); font-size:1.3rem; }
 
     /* CASE STUDY */
-    #case-study, #case-study-2 { padding:5rem 3rem 0; max-width:1240px; margin:0 auto; }
-    #case-study-2::before { content:''; display:block; max-width:1004px; margin:0 auto 4rem; border-top:3px dashed var(--light-sage); }
     #case-study-2 .case-layout-rev { margin-top:0; }
     .case-layout { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:3rem; align-items:center; }
     .case-visual { padding:0 28px 18px 0; }
@@ -155,7 +153,7 @@
     .case-sprout { display:inline-block; transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
     .case-cta:hover .case-sprout { transform:rotate(-18deg) scale(1.25); }
     @media(max-width:900px){ .case-layout{grid-template-columns:1fr; gap:3rem} .case-text h3{font-size:1.7rem} }
-    @media(max-width:600px){ #case-study, #case-study-2{padding:4rem 1.5rem 0} #case-study-2::before{margin-bottom:3rem} .case-visual{padding:0 18px 12px 0} .deck-back2{transform:translate(16px,-12px) rotate(3deg)} .deck-back1{transform:translate(8px,-6px) rotate(1.5deg)} }
+    @media(max-width:600px){ .case-visual{padding:0 18px 12px 0} .deck-back2{transform:translate(16px,-12px) rotate(3deg)} .deck-back1{transform:translate(8px,-6px) rotate(1.5deg)} }
     /* SES — mirrored layout: text left, photos right */
     .case-layout-rev { margin-top:6rem; grid-template-columns:minmax(0,5fr) minmax(0,6fr); }
     .case-layout-rev .case-visual { padding:0 0 18px 28px; }
@@ -169,7 +167,6 @@
     @media (prefers-reduced-motion: reduce) { .deck-card, .case-panel { transition:none; } .case-tabs.auto .case-tab.active::after { animation:none; } }
 
         /* PROJECTS */
-    #projects { padding:5rem 3rem; max-width:1100px; margin:0 auto; }
     .featured-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2rem; margin-bottom:4.5rem; }
     .featured-grid .project-img-wrap { aspect-ratio:16/10; }
     .featured-grid .project-card h3 { font-size:1.45rem; }
@@ -207,8 +204,6 @@
     .project-card p { font-family:'Josefin Sans',sans-serif; font-weight:400; font-size:0.85rem; color:var(--black); line-height:1.6; opacity:0.75; }
 
     /* PORTFOLIO */
-    #instagram { padding:5rem 3rem 0; max-width:1100px; margin:0 auto; }
-    #wids { padding-top:4rem; border-top:3px dashed var(--light-sage); }
     /* Hide custom cursor on touch devices */
     @media (hover: none) and (pointer: coarse) {
       body { cursor: auto !important; }
@@ -298,7 +293,7 @@
     /* SPROUT */
     .sprout-section { background:var(--sage); padding:6rem 2rem 5rem; text-align:center; position:relative; overflow:hidden; }
     .sprout-section::before { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.25) 1.5px,transparent 1.5px); background-size:20px 20px; }
-    .sprout-section::after { content:''; position:absolute; top:-2px; left:0; right:0; height:55px; background:var(--cream); clip-path:polygon(0% 0%,2% 70%,5% 20%,8% 60%,11% 85%,14% 30%,17% 65%,20% 10%,23% 50%,26% 80%,29% 25%,32% 60%,35% 40%,38% 75%,41% 15%,44% 55%,47% 80%,50% 30%,53% 65%,56% 20%,59% 70%,62% 45%,65% 80%,68% 25%,71% 60%,74% 90%,77% 30%,80% 60%,83% 10%,86% 55%,89% 80%,92% 25%,95% 60%,98% 85%,100% 40%,100% 0%); }
+    .sprout-section::after { content:''; position:absolute; top:-2px; left:0; right:0; height:55px; background:var(--cream2); clip-path:polygon(0% 0%,2% 70%,5% 20%,8% 60%,11% 85%,14% 30%,17% 65%,20% 10%,23% 50%,26% 80%,29% 25%,32% 60%,35% 40%,38% 75%,41% 15%,44% 55%,47% 80%,50% 30%,53% 65%,56% 20%,59% 70%,62% 45%,65% 80%,68% 25%,71% 60%,74% 90%,77% 30%,80% 60%,83% 10%,86% 55%,89% 80%,92% 25%,95% 60%,98% 85%,100% 40%,100% 0%); }
     .sprout-label { font-family:'Josefin Sans',sans-serif; font-weight:700; font-size:1.1rem; color:var(--dark-sage); display:block; margin-bottom:1rem; position:relative; z-index:1; }
     #sprout { font-size:5rem; cursor:none; display:inline-block; filter:drop-shadow(0 8px 16px rgba(46,71,40,0.25)); transition:transform 0.15s cubic-bezier(0.68,-0.55,0.265,1.55); position:relative; z-index:1; }
     #sprout:hover { transform:scale(1.2) rotate(-8deg); }
@@ -332,10 +327,28 @@
       .featured-grid{grid-template-columns:1fr}
       .projects-grid .project-link{flex-basis:300px}
       .mp-left{left:2px} .mp-right{right:2px}
-      #projects{padding:4rem 1.5rem}
-      #wids{padding-top:3rem}
-      #instagram{padding:4rem 1.5rem 0}
       .ig-phone { border-width:8px; height:min(780px,82vh); }
+    }
+
+    /* PAPER LAYERS — each section is its own sheet; the previous sheet's torn edge overlaps its top */
+    :root { --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"); --gut:3rem; }
+    #case-study, #instagram, #case-study-2, #case-study-3, #projects { position:relative; background-color:var(--paper); background-image:var(--noise); padding:5.5rem max(var(--gut), calc((100% - 1144px) / 2)) 5rem; }
+    #instagram, #projects { padding-inline:max(var(--gut), calc((100% - 1004px) / 2)); }
+    #case-study::before, #instagram::before, #case-study-2::before, #case-study-3::before, #projects::before { content:''; position:absolute; top:-1px; left:0; right:0; height:34px; background-color:var(--prev); background-image:var(--noise); clip-path:polygon(0% 0%, 0.0% 18%, 3.57% 79%, 7.14% 18%, 10.71% 79%, 14.29% 18%, 17.86% 79%, 21.43% 18%, 25.0% 79%, 28.57% 18%, 32.14% 79%, 35.71% 18%, 39.29% 79%, 42.86% 18%, 46.43% 79%, 50.0% 18%, 53.57% 79%, 57.14% 18%, 60.71% 79%, 64.29% 18%, 67.86% 79%, 71.43% 18%, 75.0% 79%, 78.57% 18%, 82.14% 79%, 85.71% 18%, 89.29% 79%, 92.86% 18%, 96.43% 79%, 100.0% 18%, 100% 0%); pointer-events:none; z-index:1; }
+    #case-study { --paper:var(--cream); --prev:var(--cream2); }
+    #instagram { --paper:var(--cream2); --prev:var(--cream); }
+    #case-study-2 { --paper:var(--pale-sage); --prev:var(--cream2); }
+    #case-study-3 { --paper:var(--cream); --prev:var(--pale-sage); }
+    #projects { --paper:var(--cream2); --prev:var(--cream); }
+    /* SES sits on light sage: lift the stacked cards and tab outlines so they still read */
+    #case-study-2 .deck-back2 { background:var(--sage); }
+    #case-study-2 .deck-back1 { background:var(--light-sage); }
+    #case-study-2 .case-tab:not(.active) { border-color:var(--sage); }
+    #case-study-2 .case-tab:not(.active):hover { border-color:var(--dark-sage); }
+    @media(max-width:600px){
+      :root { --gut:1.5rem; }
+      #case-study, #instagram, #case-study-2, #case-study-3, #projects { padding-top:4.5rem; padding-bottom:4rem; }
+      #case-study::before, #instagram::before, #case-study-2::before, #case-study-3::before, #projects::before { height:24px; }
     }
 
     /* CASE STUDY — CTA sits on the photo, bottom-right */
@@ -732,6 +745,48 @@
   </div>
 </section>
 
+<!-- CASE STUDY 3: UBC SOLAR -->
+<section id="case-study-3">
+  <div class="case-layout">
+
+    <div class="case-visual reveal">
+      <a href="https://ellailan.github.io/solar-di/" target="_blank" rel="noopener" class="deck" aria-label="Open the UBC Solar telemetry dashboard" tabindex="-1">
+        <span class="deck-card deck-back2"></span>
+        <span class="deck-card deck-back1"></span>
+        <span class="deck-card deck-front">
+          <img src="assets/di.png" alt="UBC Solar telemetry diagnostic dashboard">
+        </span>
+      </a>
+      <a href="https://ellailan.github.io/solar-di/" target="_blank" rel="noopener" class="stamp-btn clay-btn case-cta">See the dashboard <span class="case-sprout" aria-hidden="true">🌱</span></a>
+    </div>
+
+    <div class="case-text reveal reveal-delay-1">
+      <h3>A telemetry dashboard for UBC Solar&rsquo;s race car</h3>
+      <p class="case-intro">At UBC Solar, the student team that builds and races a solar-powered car, I designed and built a tool that helps the team interpret telemetry data in real time.</p>
+
+      <div class="case-tabs">
+        <div class="case-tablist" role="tablist" aria-label="UBC Solar highlights">
+          <button class="case-tab active" role="tab" id="tab-solar-team" aria-selected="true" aria-controls="panel-solar-team">The team</button>
+          <button class="case-tab" role="tab" id="tab-solar-build" aria-selected="false" aria-controls="panel-solar-build" tabindex="-1">The build</button>
+          <button class="case-tab" role="tab" id="tab-solar-race" aria-selected="false" aria-controls="panel-solar-race" tabindex="-1">At competition</button>
+        </div>
+        <div class="case-panels">
+          <div class="case-panel active" role="tabpanel" id="panel-solar-team" aria-labelledby="tab-solar-team">
+            <p>UBC Solar is UBC&rsquo;s solar-powered race-car team. Brightside, the car, produces telemetry data, and the team needs to make sense of it quickly.</p>
+          </div>
+          <div class="case-panel" role="tabpanel" id="panel-solar-build" aria-labelledby="tab-solar-build">
+            <p>I designed and built an interface that gives the team a live view of the car. Telemetry reaches it over a cellular link in under 10 seconds and is plotted as line graphs and a geospatial map, with custom graphing for on-the-ground calculations and analysis.</p>
+          </div>
+          <div class="case-panel" role="tabpanel" id="panel-solar-race" aria-labelledby="tab-solar-race">
+            <p>Built for 100+ team members to use at competition, it supports rapid issue detection and real-time decision-making while the car is on the road.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- PROJECTS -->
 <section id="projects">
   <div class="section-label">Other Projects</div>
@@ -753,16 +808,6 @@
       </article>
     </a>
 
-    <a href="https://ellailan.github.io/solar-di/" target="_blank" class="project-link">
-      <article class="project-card">
-        <div class="project-img-wrap"><img src="assets/di.png" alt="Diagnostic Interface" class="project-img"></div>
-        <div class="project-body">
-          <span class="project-tag">data-viz · javascript · GIS</span>
-          <h3>Telemetry Diagnostic Interface</h3>
-          <p>Designed and built a data analysis tool to be used on-the-ground at competition to help us interpret telemetry data in real time </p>
-        </div>
-      </article>
-    </a>
 
     <a href="https://github.com/ellailan/scroll-heatmap" target="_blank" class="project-link">
       <article class="project-card">
@@ -786,16 +831,6 @@
       </article>
     </a>
 
-    <a href="https://ellailan.github.io/ubc-solar-sustainability-dashboard/" target="_blank" class="project-link">
-      <article class="project-card">
-        <div class="project-img-wrap"><img src="assets/dashboard.png" alt="Sustainability Dashboard" class="project-img"></div>
-        <div class="project-body">
-          <span class="project-tag">javascript · data-viz · sustainability</span>
-          <h3>Sustainability Dashboard</h3>
-          <p>Built a JS-powered dashboard comparing the environmental impact of UBC Solar's car, Brightside, vs a regular gas streetcar.</p>
-        </div>
-      </article>
-    </a>
 
   <a href="https://ellailan.github.io" target="_blank" class="project-link">
       <article class="project-card">
@@ -808,17 +843,6 @@
       </article>
     </a>
 
-    <a href="https://github.com/UBC-Solar/data_analysis/tree/main" target="_blank" class="project-link">
-      <article class="project-card">
-        <div class="project-img-wrap"><img src="assets/radiusofcurve.png" alt="UBC Solar" class="project-img"></div>
-        <div class="project-body">
-          <span class="project-tag">python · telemetry · modelling</span>
-          <h3>Brightside Data Analysis</h3>
-          <p>Part of work for UBC's solar-powered race-car team, UBC Solar!</p>
-          <p>Creating models in Python using telemetry data to optimize driving.</p>
-        </div>
-      </article>
-    </a>
 
 
 

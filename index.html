@@ -61,45 +61,140 @@
 
 
 
-    /* HERO */
-    .hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4rem 2rem 7rem; position:relative; overflow:hidden; }
-    .hero::before { content:''; position:absolute; inset:0; background-image:radial-gradient(var(--light-sage) 1.5px, transparent 1.5px); background-size:28px 28px; opacity:0.5; }
-    .hero::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:60px; background:var(--cream2); clip-path:polygon(0% 100%, 2% 40%, 4% 80%, 7% 20%, 9% 70%, 12% 30%, 14% 65%, 17% 10%, 19% 55%, 22% 85%, 25% 25%, 27% 60%, 30% 40%, 33% 75%, 36% 15%, 38% 50%, 41% 80%, 44% 35%, 46% 65%, 49% 20%, 52% 70%, 55% 30%, 57% 55%, 60% 85%, 63% 25%, 66% 60%, 68% 40%, 71% 75%, 74% 15%, 76% 50%, 79% 80%, 82% 35%, 85% 65%, 88% 20%, 90% 55%, 93% 85%, 96% 30%, 98% 60%, 100% 40%, 100% 100%); }
-    .hero-name { font-family:'Josefin Sans',sans-serif; font-size:clamp(5rem,15vw,10rem); color:var(--dark-sage); line-height:0.88; text-align:center; position:relative; z-index:2; letter-spacing:-0.02em; }
-    .hero-name .last { color:var(--dark-sage); display:block; }
-    .hero-name .first { display:block; position:relative; }
-    .hero-links { display:flex; gap:1rem; margin-top:2.5rem; position:relative; z-index:2; flex-wrap:wrap; justify-content:center; }
     .stamp-btn { font-family:'Josefin Sans',sans-serif; font-weight:700; font-size:0.85rem; text-decoration:none; color:var(--dark-sage); border:none; border-radius:6px; padding:0.6rem 1.6rem; background:var(--light-sage); position:relative; transition:all 0.15s ease; letter-spacing:0.03em; cursor:none; }
     .stamp-btn:hover { background:var(--sage); color:var(--white); transform:translateY(-2px); }
     .stamp-btn.clay-btn { background:var(--clay); color:var(--white); border-color:var(--clay); }
     .stamp-btn.clay-btn:hover { background:#c97075; transform:translateY(-2px); }
 
     /* ABOUT */
-    .about-section { background:var(--cream2); padding:5rem 3rem 6rem; position:relative; border-top:3px dashed var(--light-sage); border-bottom:3px dashed var(--light-sage); }
-    .about-inner { max-width:860px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; }
+    .about-section { background:var(--cream2); padding:4rem 3rem 5rem; position:relative; min-height:100vh; display:flex; align-items:center; border-bottom:3px dashed var(--light-sage); }
+    .about-inner { width:100%; max-width:1000px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; }
     .pinned-card { background:var(--white); padding:2.2rem; border-radius:14px; box-shadow:0 12px 30px rgba(46,71,40,0.12); position:relative; max-width:520px; }
     .fun-facts { display:none; }
+    /* HELLO — speech bubble + waving illustration */
+    .hello-wrap { width:100%; }
+    .hello { display:flex; align-items:center; justify-content:center; gap:1.2rem; }
+    .hello-me { flex:0 0 clamp(300px,50%,500px); display:flex; flex-direction:column; }
+    .hello-avatar { position:relative; }
+    .avatar-link { position:absolute; z-index:3; width:3.4rem; height:3.4rem; margin:-1.7rem 0 0 -1.7rem; border-radius:50%; background:var(--white); color:var(--dark-sage); display:flex; align-items:center; justify-content:center; text-decoration:none; cursor:none; filter:drop-shadow(0 8px 14px rgba(46,71,40,0.2)); transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.2s ease, color 0.2s ease; animation:al-pop 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.9s backwards, al-bob 3.4s ease-in-out 1.5s infinite; }
+    .avatar-link > svg { width:1.55rem; height:1.55rem; fill:currentColor; }
+    .al-li { left:24%; top:25%; }
+    .al-gh { left:35%; top:14%; animation-delay:1.3s, 2.4s; }
+    .avatar-link:hover, .avatar-link:focus-visible { transform:scale(1.14) rotate(-8deg); background:var(--clay); color:var(--white); outline:none; }
+    .al-tip { position:absolute; top:calc(100% + 0.7rem); left:50%; transform:translateX(-50%) scale(0.8); transform-origin:top center; background:var(--white); color:var(--dark-sage); font-size:0.9rem; font-weight:700; padding:0.35rem 0.9rem; border-radius:999px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 0.2s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1); filter:drop-shadow(0 6px 10px rgba(46,71,40,0.18)); }
+    .al-tip::before { content:''; position:absolute; left:50%; top:-6px; margin-left:-6px; width:12px; height:8px; background:var(--white); clip-path:polygon(50% 0, 0 100%, 100% 100%); }
+    .avatar-link:hover .al-tip, .avatar-link:focus-visible .al-tip { opacity:1; transform:translateX(-50%) scale(1); }
+    @keyframes al-pop { from { opacity:0; scale:0.3; } }
+    @keyframes al-bob { 0%,100% { translate:0 0; } 50% { translate:0 -7px; } }
+    @media (prefers-reduced-motion: reduce) { .avatar-link { animation:none; } }
+    .hello-svg { display:block; width:100%; height:auto; overflow:visible; }
+    .wave-forearm { transform-origin:95px 425px; animation:wave-arm 4.5s ease-in-out infinite; }
+    @keyframes wave-arm { 0%,48%,100%{transform:rotate(0deg)} 6%{transform:rotate(-10deg)} 12%{transform:rotate(12deg)} 18%{transform:rotate(-10deg)} 24%{transform:rotate(12deg)} 30%{transform:rotate(-10deg)} 36%{transform:rotate(9deg)} 42%{transform:rotate(-3deg)} }
+    .speech-bubble { position:relative; flex:1 1 auto; max-width:470px; background:var(--white); padding:2rem 2.2rem; border-radius:30px; text-align:left; filter:drop-shadow(0 12px 22px rgba(46,71,40,0.13)); }
+    .hello-bubbles { flex:1 1 auto; max-width:470px; display:flex; }
+    .hello-bubbles .speech-bubble { width:100%; }
+    .hello-bubble { position:relative; z-index:2; align-self:flex-end; margin:0 0 -2.4rem 0; background:var(--white); color:var(--dark-sage); font-weight:700; font-size:1.5rem; line-height:1.2; padding:0.8rem 1.7rem; border-radius:999px; transform:rotate(-3deg); filter:drop-shadow(0 10px 18px rgba(46,71,40,0.14)); }
+    .hello-bubble::after { content:''; position:absolute; left:34px; bottom:-14px; width:28px; height:20px; background:var(--white); clip-path:polygon(0 0, 100% 0, 0 100%); }
+    .scroll-cue { position:fixed; left:50%; bottom:1.4rem; transform:translateX(-50%); z-index:50; display:flex; flex-direction:column; align-items:center; gap:0.1rem; color:var(--dark-sage); font-size:0.95rem; font-weight:700; letter-spacing:0.04em; text-align:center; pointer-events:none; transition:opacity 0.35s ease; }
+    .scroll-cue svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; animation:cue-bob 1.6s ease-in-out infinite; }
+    .scroll-cue.gone { opacity:0; }
+    @keyframes cue-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+    @media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation:none; } }
+    .speech-bubble .card-body + .card-body { margin-top:0.9rem; }
+    .speech-bubble::after { content:''; position:absolute; left:-17px; top:50%; width:20px; height:28px; margin-top:-14px; background:var(--white); clip-path:polygon(100% 0, 0 50%, 100% 100%); }
+    @media (prefers-reduced-motion: reduce) { .wave-forearm { animation:none; } }
+    @media(max-width:700px){
+      .hello { flex-direction:column; gap:1.8rem; }
+      .hello-me { flex:none; width:min(340px,90%); }
+      .speech-bubble { padding:1.6rem 1.5rem; }
+      .hello-bubbles { max-width:100%; }
+      .avatar-link { width:3rem; height:3rem; margin:-1.5rem 0 0 -1.5rem; }
+      .hello-bubble { font-size:1.3rem; padding:0.7rem 1.4rem; margin-right:0; }
+      .speech-bubble::after { left:50%; top:-15px; margin:0 0 0 -14px; width:28px; height:20px; clip-path:polygon(0 100%, 50% 0, 100% 100%); }
+    }
     .pin { position:absolute; top:-14px; left:50%; transform:translateX(-50%); width:22px; height:22px; background:var(--clay); border-radius:50%; box-shadow:0 3px 8px rgba(46,71,40,0.25); z-index:2; }
     .pin::after { content:''; position:absolute; bottom:-20px; left:50%; transform:translateX(-50%); width:2px; height:20px; background:linear-gradient(to bottom,var(--dark-sage),transparent); }
     .card-label { font-family:'Josefin Sans',sans-serif; font-weight:700; font-size:0.85rem; color:var(--sage); margin-bottom:0.8rem; display:block; }
     .card-body { font-family:'Josefin Sans',sans-serif; font-weight:400; font-size:1.1rem; color:var(--black); line-height:1.65; }
     .card-body strong { color:var(--dark-sage); font-weight:600; }
     .card-body em { color:var(--clay); font-style:normal; }
-    .section-label { display:inline-flex; align-items:center; gap:0.8rem; background:var(--dark-sage); color:var(--cream); font-family:'Josefin Sans',sans-serif; font-size:1.3rem; font-weight:700; padding:0.5rem 1.5rem 0.5rem 1rem; border-radius:8px; margin-bottom:3rem; position:relative; }
-    .section-label::before { content:'✦'; color:var(--clay); }
+    .section-label { display:inline-flex; align-items:center; gap:0.7rem; background:linear-gradient(transparent 64%, var(--pale-sage) 64%); color:var(--dark-sage); font-family:'Josefin Sans',sans-serif; font-size:2rem; font-weight:700; line-height:1.3; padding:0 0.4rem; margin-bottom:3rem; position:relative; }
+    .section-label::before { content:'✦'; color:var(--clay); font-size:1.3rem; }
 
-    /* PROJECTS */
+    /* CASE STUDY */
+    #case-study, #case-study-2 { padding:5rem 3rem 0; max-width:1240px; margin:0 auto; }
+    #case-study-2::before { content:''; display:block; max-width:1004px; margin:0 auto 4rem; border-top:3px dashed var(--light-sage); }
+    #case-study-2 .case-layout-rev { margin-top:0; }
+    .case-layout { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:3rem; align-items:center; }
+    .case-visual { padding:0 28px 18px 0; }
+    .deck { display:block; position:relative; aspect-ratio:4/3; cursor:none; text-decoration:none; }
+    .deck-card { position:absolute; inset:0; border-radius:14px; transition:transform 0.5s cubic-bezier(0.34,1.4,0.64,1); }
+    .deck-back2 { background:var(--light-sage); transform:translate(26px,-18px) rotate(3.5deg); }
+    .deck-back1 { background:var(--pale-sage); transform:translate(13px,-9px) rotate(1.8deg); box-shadow:0 6px 16px rgba(46,71,40,0.1); }
+    .deck-front { overflow:hidden; background-color:var(--white); background-image:radial-gradient(var(--light-sage) 1.5px, transparent 1.5px); background-size:22px 22px; box-shadow:0 16px 36px rgba(46,71,40,0.2); border:6px solid var(--white); }
+    .deck-front img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+    .deck-count { position:absolute; left:12px; bottom:12px; background:var(--dark-sage); color:var(--cream); font-size:0.75rem; font-weight:700; padding:0.25rem 0.7rem; border-radius:999px; }
+    .deck:hover .deck-back2 { transform:translate(44px,-26px) rotate(7deg); }
+    .deck:hover .deck-back1 { transform:translate(22px,-13px) rotate(3.5deg); }
+    .deck:hover .deck-front { transform:translate(-4px,4px); }
+    .case-text h3 { font-size:2rem; line-height:1.15; font-weight:700; color:var(--dark-sage); margin-bottom:0.9rem; }
+    .case-intro { font-size:0.98rem; line-height:1.65; color:var(--black); opacity:0.75; margin-bottom:1.6rem; }
+    .case-tablist { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem; }
+    .case-tab { position:relative; overflow:hidden; font-family:inherit; font-size:0.85rem; font-weight:700; color:var(--dark-sage); background:transparent; border:2px dashed var(--light-sage); border-radius:999px; padding:0.45rem 1.05rem; cursor:none; transition:background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+    .case-tab:hover { border-color:var(--sage); }
+    .case-tab.active { background:var(--dark-sage); color:var(--cream); border-color:var(--dark-sage); }
+    .case-tab::after { content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--clay-light); transform:scaleX(0); transform-origin:left; }
+    .case-tabs.auto .case-tab.active::after { animation:case-fill 7s linear forwards; }
+    @keyframes case-fill { to { transform:scaleX(1); } }
+    .case-tab:focus-visible { outline:2px solid var(--clay); outline-offset:3px; }
+    .case-panels { display:grid; margin-bottom:0.8rem; }
+    .case-panel { grid-area:1 / 1; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s; }
+    .case-panel.active { opacity:1; visibility:visible; transform:none; transition:opacity 0.35s ease 0.1s, transform 0.35s ease 0.1s, visibility 0s; }
+    .case-panel p { font-size:0.98rem; line-height:1.7; color:var(--black); }
+    .case-cta { display:inline-block; }
+    .case-sprout { display:inline-block; transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .case-cta:hover .case-sprout { transform:rotate(-18deg) scale(1.25); }
+    @media(max-width:900px){ .case-layout{grid-template-columns:1fr; gap:3rem} .case-text h3{font-size:1.7rem} }
+    @media(max-width:600px){ #case-study, #case-study-2{padding:4rem 1.5rem 0} #case-study-2::before{margin-bottom:3rem} .case-visual{padding:0 18px 12px 0} .deck-back2{transform:translate(16px,-12px) rotate(3deg)} .deck-back1{transform:translate(8px,-6px) rotate(1.5deg)} }
+    /* SES — mirrored layout: text left, photos right */
+    .case-layout-rev { margin-top:6rem; grid-template-columns:minmax(0,5fr) minmax(0,6fr); }
+    .case-layout-rev .case-visual { padding:0 0 18px 28px; }
+    .case-layout-rev .deck-back2 { transform:translate(-26px,-18px) rotate(-3.5deg); }
+    .case-layout-rev .deck-back1 { transform:translate(-13px,-9px) rotate(-1.8deg); }
+    .case-layout-rev .deck:hover .deck-back2 { transform:translate(-44px,-26px) rotate(-7deg); }
+    .case-layout-rev .deck:hover .deck-back1 { transform:translate(-22px,-13px) rotate(-3.5deg); }
+    .case-layout-rev .deck:hover .deck-front { transform:translate(4px,4px); }
+    @media(max-width:900px){ .case-layout-rev { margin-top:4rem; } .case-layout-rev .case-visual { order:-1; } }
+    @media(max-width:600px){ .case-layout-rev .case-visual{padding:0 0 12px 18px} .case-layout-rev .deck-back2{transform:translate(-16px,-12px) rotate(-3deg)} .case-layout-rev .deck-back1{transform:translate(-8px,-6px) rotate(-1.5deg)} }
+    @media (prefers-reduced-motion: reduce) { .deck-card, .case-panel { transition:none; } .case-tabs.auto .case-tab.active::after { animation:none; } }
+
+        /* PROJECTS */
     #projects { padding:5rem 3rem; max-width:1100px; margin:0 auto; }
     .featured-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2rem; margin-bottom:4.5rem; }
     .featured-grid .project-img-wrap { aspect-ratio:16/10; }
     .featured-grid .project-card h3 { font-size:1.45rem; }
     .featured-grid .project-card p { font-size:0.92rem; }
     .featured-grid .project-body { padding:1.5rem 1.7rem 1.8rem; }
+    .more-projects { margin-top:0; }
     .sub-label { font-family:'Josefin Sans',sans-serif; font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--warm-stone); margin:0 0 1.5rem; }
-    .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
-    .projects-grid .project-body { padding:1rem 1.2rem 1.3rem; }
-    .projects-grid .project-card h3 { font-size:1.05rem; }
-    .projects-grid .project-card p { font-size:0.78rem; }
+    .mp-wrap { position:relative; }
+    .projects-grid { display:flex; gap:1.5rem; overflow-x:auto; overflow-y:hidden; padding:14px 6px 30px; position:relative; scrollbar-width:none;
+      -webkit-mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);
+              mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%); }
+    .projects-grid::-webkit-scrollbar { display:none; }
+    .projects-grid.manual { scroll-snap-type:x proximity; }
+    .projects-grid .project-link { flex:0 0 400px; scroll-snap-align:start; }
+    .projects-grid .project-card { height:100%; }
+    .mp-arrow { position:absolute; top:calc(50% - 8px); transform:translateY(-50%); z-index:3; width:42px; height:42px; border-radius:50%; border:none; background:var(--white); color:var(--dark-sage); display:flex; align-items:center; justify-content:center; cursor:none; box-shadow:0 4px 14px rgba(46,71,40,0.22); transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s ease; }
+    .mp-arrow svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .mp-arrow:hover:not(:disabled) { transform:translateY(-50%) scale(1.1); }
+    .mp-arrow:active:not(:disabled) { transform:translateY(-50%) scale(0.95); }
+    .mp-arrow:disabled { opacity:0.35; pointer-events:none; }
+    .mp-arrow:focus-visible { outline:2px solid var(--clay); outline-offset:3px; }
+    .mp-left { left:-14px; } .mp-right { right:-14px; }
+    .projects-grid .project-body { padding:1.2rem 1.4rem 1.5rem; }
+    .projects-grid .project-card h3 { font-size:1.2rem; }
+    .projects-grid .project-card p { font-size:0.88rem; }
     .project-link { text-decoration:none; color:inherit; display:block; cursor:none; }
     .project-card { background:var(--white); border-radius:12px; overflow:hidden; position:relative; transition:transform 0.2s ease, box-shadow 0.2s ease; box-shadow:0 4px 16px rgba(46,71,40,0.08); }
     .project-link:hover .project-card { transform:translateY(-6px); box-shadow:0 14px 30px rgba(46,71,40,0.16); z-index:2; }
@@ -112,82 +207,98 @@
     .project-card p { font-family:'Josefin Sans',sans-serif; font-weight:400; font-size:0.85rem; color:var(--black); line-height:1.6; opacity:0.75; }
 
     /* PORTFOLIO */
-    #portfolio-section { background:var(--dark-sage); padding:5rem 3rem; position:relative; overflow:hidden; }
-    #portfolio-section::before { content:''; position:absolute; top:-2px; left:0; right:0; height:55px; background:var(--cream2); clip-path:polygon(0% 0%,3% 80%,6% 20%,9% 70%,12% 10%,15% 60%,18% 85%,21% 30%,24% 65%,27% 15%,30% 55%,33% 90%,36% 25%,39% 60%,42% 80%,45% 20%,48% 55%,51% 85%,54% 30%,57% 70%,60% 15%,63% 50%,66% 80%,69% 25%,72% 65%,75% 90%,78% 30%,81% 60%,84% 10%,87% 55%,90% 80%,93% 25%,96% 60%,99% 85%,100% 40%,100% 0%); }
-    #portfolio-section .section-label { background:var(--clay); color:var(--white); }
-    #portfolio-section .section-label::before { color: var(--white); }
+    #instagram { padding:5rem 3rem 0; max-width:1100px; margin:0 auto; }
+    #wids { padding-top:4rem; border-top:3px dashed var(--light-sage); }
     /* Hide custom cursor on touch devices */
     @media (hover: none) and (pointer: coarse) {
       body { cursor: auto !important; }
       .cursor { display: none !important; }
-      .stamp-btn, .project-link, .portfolio-item, #sprout, .footer-links a { cursor: auto !important; }
+      .stamp-btn, .avatar-link, .project-link, .deck, .case-tab, .story, .ig-btn, .ig-cta, .mp-arrow, #sprout, .footer-links a { cursor: auto !important; }
     }
 
-    /* PORTFOLIO MARQUEE */
-    .portfolio-marquee-wrapper {
-      overflow: hidden; width: 100%; position: relative; padding: 1rem 0 2rem;
+    /* PORTFOLIO — MOCK FEED */
+    .wids-inner { max-width:1000px; margin:0 auto; }
+    .wids-layout { display:grid; grid-template-columns:minmax(0,1fr) 390px; gap:4rem; align-items:center; }
+    .wids-info { color:var(--black); max-width:400px; }
+    .wids-info h3 { font-size:1.6rem; font-weight:700; color:var(--dark-sage); margin-bottom:0.9rem; line-height:1.2; }
+    .wids-info p { font-size:1.05rem; line-height:1.65; opacity:0.75; margin-bottom:1rem; }
+    .wids-info .wids-stat { font-weight:700; color:var(--dark-sage); opacity:1; margin-bottom:1.8rem; }
+    .ig-stage { display:flex; flex-direction:column; align-items:center; min-width:0; width:100%; }
+    .ig-phone {
+      width:390px; max-width:100%; height:min(780px,86vh); min-height:540px;
+      background:var(--white); color:var(--ink);
+      border:10px solid var(--ink); border-radius:42px;
+      display:flex; flex-direction:column; overflow:hidden; position:relative;
+      box-shadow:0 20px 44px rgba(46,71,40,0.2);
+      text-align:left;
     }
-    /* side fade edges */
-    .portfolio-marquee-wrapper::before,
-    .portfolio-marquee-wrapper::after {
-      content: ''; position: absolute; top: 0; bottom: 0; width: 80px;
-      z-index: 4; pointer-events: none;
+    .ig-phone::before {
+      content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+      width:84px; height:18px; background:var(--black); border-radius:0 0 12px 12px; z-index:5;
     }
-    .portfolio-marquee-wrapper::before {
-      left: 0;
-      background: linear-gradient(to right, var(--dark-sage) 0%, transparent 100%);
-    }
-    .portfolio-marquee-wrapper::after {
-      right: 0;
-      background: linear-gradient(to left, var(--dark-sage) 0%, transparent 100%);
-    }
-    .portfolio-marquee-track {
-      display: flex;
-      gap: 1.2rem;
-      width: max-content;
-      will-change: transform;
-    }
-    /* Ghost side arrows */
-    .marquee-arrow {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      z-index: 5; width: 36px; height: 36px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: none; border: none; background: none; padding: 0;
-      opacity: 0; transition: opacity 0.4s ease;
-    }
-    .portfolio-marquee-wrapper:hover .marquee-arrow { opacity: 1; }
-    .marquee-arrow svg {
-      width: 28px; height: 28px;
-      stroke: rgba(255,255,255,0.55); stroke-width: 1.5;
-      fill: none; transition: stroke 0.2s ease, transform 0.2s ease;
-    }
-    .marquee-arrow:hover svg { stroke: rgba(255,255,255,0.95); }
-    .marquee-arrow-left { left: 14px; }
-    .marquee-arrow-right { right: 14px; }
-    .marquee-arrow-left:hover svg { transform: translateX(-2px); }
-    .marquee-arrow-right:hover svg { transform: translateX(2px); }
-    .portfolio-item {
-      position: relative;
-      width: 220px;
-      flex-shrink: 0;
-      aspect-ratio: 4/5;
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: none;
-      transition: transform 0.2s ease;
-    }
-    .portfolio-item:hover { transform:scale(1.03); z-index:3; }
-    .portfolio-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s ease; }
-    .portfolio-item:hover img { transform:scale(1.07); filter:sepia(0) saturate(1.1); }
-    .portfolio-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(61,79,49,0.95) 0%,transparent 55%); display:flex; align-items:flex-end; padding:1rem; opacity:0; transition:opacity 0.3s ease; }
-    .portfolio-item:hover .portfolio-overlay { opacity:1; }
-    .overlay-text h3 { font-family:'Josefin Sans',sans-serif; font-size:1rem; font-weight:700; color:var(--clay-light); margin-bottom:0.2rem; }
-    .overlay-text p { font-family:'Josefin Sans',sans-serif; font-size:0.6rem; color:rgba(249,247,240,0.7); line-height:1.35; }
+    .ic { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; display:block; }
+    .ig-more { width:20px; height:20px; fill:currentColor; stroke:none; margin-left:auto; }
+    .ig-topbar { display:flex; align-items:center; justify-content:space-between; padding:1.5rem 0.9rem 0.55rem; border-bottom:1px solid var(--cream2); }
+    .ig-topbar-spacer { width:24px; }
+    .ig-title { display:flex; flex-direction:column; align-items:center; line-height:1.15; }
+    .ig-title span { font-size:0.68rem; opacity:0.6; }
+    .ig-title b { font-size:1rem; font-weight:700; }
+    .ig-scroll { flex:1; overflow-y:auto; overflow-x:hidden; position:relative; scroll-snap-type:y proximity; scrollbar-width:none; outline:none; }
+    .ig-scroll::-webkit-scrollbar { display:none; }
+    .ig-scroll:focus-visible { box-shadow:inset 0 0 0 2px var(--clay); }
+    .stories { display:flex; gap:0.9rem; overflow-x:auto; padding:0.8rem 0.9rem; border-bottom:1px solid var(--cream2); scrollbar-width:none; }
+    .stories::-webkit-scrollbar { display:none; }
+    .story { background:none; border:none; padding:0; cursor:none; display:flex; flex-direction:column; align-items:center; gap:0.3rem; width:62px; flex-shrink:0; font-family:inherit; color:inherit; }
+    .story-ring { width:60px; height:60px; border-radius:50%; padding:2.5px; background:linear-gradient(135deg,var(--mustard),var(--clay),var(--sage)); display:block; }
+    .story-ring img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; border:2px solid var(--white); background:var(--pale-sage); }
+    .story-name { font-size:0.65rem; max-width:62px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .story:focus-visible, .ig-btn:focus-visible { outline:2px solid var(--clay); outline-offset:3px; border-radius:8px; }
+    .ig-post { scroll-snap-align:start; padding-bottom:1.1rem; }
+    .ig-post-head { display:flex; align-items:center; gap:0.6rem; padding:0.65rem 0.8rem; }
+    .ig-avatar { overflow:hidden; width:32px; height:32px; border-radius:50%; background:var(--dark-sage); color:var(--cream); font-weight:700; font-size:0.9rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .ig-avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+    .ig-avatar-sm { width:26px; height:26px; font-size:0.75rem; }
+    .ig-who { display:flex; flex-direction:column; line-height:1.2; min-width:0; }
+    .ig-user { font-size:0.82rem; font-weight:700; }
+    .ig-loc { font-size:0.68rem; opacity:0.65; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ig-media { position:relative; aspect-ratio:4/5; background:var(--pale-sage); overflow:hidden; user-select:none; -webkit-user-select:none; }
+    .ig-media img { width:100%; height:100%; object-fit:cover; display:block; -webkit-user-drag:none; }
+    .ig-burst { position:absolute; left:50%; top:50%; width:96px; height:96px; margin:-48px 0 0 -48px; fill:var(--white); stroke:none; opacity:0; transform:scale(0.4); pointer-events:none; filter:drop-shadow(0 4px 14px rgba(0,0,0,0.35)); }
+    .ig-burst.pop { animation:ig-pop 0.7s ease-out; }
+    @keyframes ig-pop { 0%{opacity:0;transform:scale(0.4)} 25%{opacity:1;transform:scale(1.1)} 60%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(1.05)} }
+    .ig-actions { display:flex; align-items:center; gap:0.9rem; padding:0.65rem 0.8rem 0.3rem; }
+    .ig-actions .ig-save { margin-left:auto; }
+    .ig-btn { background:none; border:none; padding:0; cursor:none; color:inherit; display:block; }
+    .ig-like[aria-pressed="true"] .ic { fill:var(--clay); stroke:var(--clay); }
+    .ig-save[aria-pressed="true"] .ic { fill:currentColor; }
+    .ig-views { padding:0 0.8rem; font-size:0.8rem; font-weight:700; }
+    .ig-caption { padding:0.15rem 0.8rem 0; font-size:0.82rem; line-height:1.45; }
+    .ig-caption b { font-weight:700; margin-right:0.2rem; }
+    .ig-meta { opacity:0.65; }
+    .ig-tabbar { display:flex; justify-content:space-around; align-items:center; padding:0.6rem 0.5rem 0.8rem; border-top:1px solid var(--cream2); background:var(--white); }
+    .ig-finger { position:absolute; left:50%; bottom:90px; margin-left:-23px; z-index:4; pointer-events:none; animation:ig-swipe 2.4s ease-in-out infinite; transition:opacity 0.25s ease; }
+    .ig-finger svg { display:block; overflow:visible; filter:drop-shadow(0 6px 10px rgba(0,0,0,0.3)); }
+    .ig-finger.gone { display:none; }
+    @keyframes ig-swipe { 0%{opacity:0;transform:translateY(40px)} 15%{opacity:1;transform:translateY(40px)} 70%{opacity:1;transform:translateY(-80px)} 90%,100%{opacity:0;transform:translateY(-90px)} }
+    @media (prefers-reduced-motion: reduce) { .ig-finger { animation:none; } }
+        .ig-cta { position:relative; display:inline-block; padding:3px; border-radius:999px; text-decoration:none; cursor:none;
+      background:linear-gradient(90deg,var(--mustard),var(--clay),var(--sage),var(--mustard)); background-size:200% 100%; background-repeat:repeat-x;
+      transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease; }
+    .ig-cta-inner { display:flex; align-items:center; gap:0.6rem; background:var(--white); color:var(--dark-sage); font-weight:700; font-size:0.9rem; letter-spacing:0.02em; padding:0.7rem 1.3rem; border-radius:999px; }
+    .ig-cta-icon { width:20px; height:20px; stroke:var(--clay); color:var(--clay); fill:none; stroke-width:2; transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+    .ig-cta:hover { transform:translateY(-3px) rotate(-1.5deg) scale(1.03); box-shadow:0 10px 22px rgba(201,123,126,0.3); animation:ig-flow 1.8s linear infinite; }
+    .ig-cta:hover .ig-cta-icon { transform:rotate(-14deg) scale(1.2); }
+    .ig-cta:active { transform:scale(0.97); }
+    .ig-cta:focus-visible { outline:2px solid var(--clay); outline-offset:4px; }
+    @keyframes ig-flow { to { background-position:200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .ig-cta:hover { animation:none; transform:none; } .ig-cta:hover .ig-cta-icon { transform:none; } }
+    .ig-hint { margin-top:1.2rem; font-size:0.8rem; color:var(--black); opacity:0.55; text-align:center; }
+    @media (prefers-reduced-motion: reduce) { .ig-burst.pop { animation-duration:0.01s; } .ig-scroll { scroll-behavior:auto; } }
 
     /* SPROUT */
     .sprout-section { background:var(--sage); padding:6rem 2rem 5rem; text-align:center; position:relative; overflow:hidden; }
     .sprout-section::before { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.25) 1.5px,transparent 1.5px); background-size:20px 20px; }
-    .sprout-section::after { content:''; position:absolute; top:-2px; left:0; right:0; height:55px; background:var(--dark-sage); clip-path:polygon(0% 0%,2% 70%,5% 20%,8% 60%,11% 85%,14% 30%,17% 65%,20% 10%,23% 50%,26% 80%,29% 25%,32% 60%,35% 40%,38% 75%,41% 15%,44% 55%,47% 80%,50% 30%,53% 65%,56% 20%,59% 70%,62% 45%,65% 80%,68% 25%,71% 60%,74% 90%,77% 30%,80% 60%,83% 10%,86% 55%,89% 80%,92% 25%,95% 60%,98% 85%,100% 40%,100% 0%); }
+    .sprout-section::after { content:''; position:absolute; top:-2px; left:0; right:0; height:55px; background:var(--cream); clip-path:polygon(0% 0%,2% 70%,5% 20%,8% 60%,11% 85%,14% 30%,17% 65%,20% 10%,23% 50%,26% 80%,29% 25%,32% 60%,35% 40%,38% 75%,41% 15%,44% 55%,47% 80%,50% 30%,53% 65%,56% 20%,59% 70%,62% 45%,65% 80%,68% 25%,71% 60%,74% 90%,77% 30%,80% 60%,83% 10%,86% 55%,89% 80%,92% 25%,95% 60%,98% 85%,100% 40%,100% 0%); }
     .sprout-label { font-family:'Josefin Sans',sans-serif; font-weight:700; font-size:1.1rem; color:var(--dark-sage); display:block; margin-bottom:1rem; position:relative; z-index:1; }
     #sprout { font-size:5rem; cursor:none; display:inline-block; filter:drop-shadow(0 8px 16px rgba(46,71,40,0.25)); transition:transform 0.15s cubic-bezier(0.68,-0.55,0.265,1.55); position:relative; z-index:1; }
     #sprout:hover { transform:scale(1.2) rotate(-8deg); }
@@ -213,15 +324,18 @@
     @media(max-width:900px){
       .about-inner{grid-template-columns:1fr}
       .featured-grid{grid-template-columns:1fr}
-      .projects-grid{grid-template-columns:1fr 1fr}
+      .wids-layout{grid-template-columns:minmax(0,1fr); gap:2.5rem}
+      .wids-info{max-width:none}
       footer{flex-direction:column;gap:1.5rem;padding:2rem;text-align:center}
     }
     @media(max-width:600px){
-      .hero-name{font-size:5rem}
       .featured-grid{grid-template-columns:1fr}
-      .projects-grid{grid-template-columns:1fr}
-      #projects,#portfolio-section{padding:4rem 1.5rem}
-      .portfolio-item { width: 160px; }
+      .projects-grid .project-link{flex-basis:300px}
+      .mp-left{left:2px} .mp-right{right:2px}
+      #projects{padding:4rem 1.5rem}
+      #wids{padding-top:3rem}
+      #instagram{padding:4rem 1.5rem 0}
+      .ig-phone { border-width:8px; height:min(780px,82vh); }
     }
   </style>
 </head>
@@ -231,46 +345,389 @@
 
 
 
-<!-- HERO -->
-<section class="hero">
-  <h1 class="hero-name">
-    <span class="first">ella</span>
-    <span class="last">ilan.</span>
-  </h1>
-
-  <div class="hero-links">
-    <a href="https://www.linkedin.com/in/ellailan/" target="_blank" class="stamp-btn">LinkedIn</a>
-    <a href="https://github.com/ellailan" target="_blank" class="stamp-btn clay-btn">GitHub</a>
-  </div>
-</section>
-
 <!-- ABOUT -->
 <div class="about-section">
   <div class="about-inner">
-    <div>
-      <div class="section-label">Hello There!</div>
-      <div class="pinned-card">
-        <div class="pin"></div>
-        <p class="card-body">
-          I'm a student at <strong>UBC</strong> in Vancouver, Canada.<br>
-          Majoring in <em>Data Science</em> with a minor in <em>Economics</em>.<br>
-          Currently a <strong>Samsung</strong> co-op as Data &amp; Product Intern,
-          <em>VP Marketing</em> at WiDS@UBC, and on Strategy &amp; Simulation at <strong>UBC Solar</strong>.<br>
-          In my free time you'll find me <em>snowboarding</em> or playing <em>electric guitar</em>!
-        </p>
+    <div class="hello-wrap">
+      <div class="hello">
+        <div class="hello-me">
+          <div class="hello-bubble">Hello there!</div>
+          <div class="hello-avatar">
+          <svg class="hello-svg" viewBox="0 0 620 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Ella waving hello">
+            <defs>
+              <clipPath id="hello-clip"><circle cx="360" cy="310" r="240"/></clipPath>
+            </defs>
+            <!-- circle backdrop -->
+            <circle cx="360" cy="310" r="240" fill="#A9C195"/>
+            <!-- arm sits behind the hair and body, and pops out of the circle -->
+            <g class="wave-arm">
+              <!-- forearm + hand: tapered wrist, rounded mitten hand with a thumb nub; swings from the elbow -->
+              <g class="wave-forearm">
+                <g transform="translate(95 425) rotate(-4)">
+                  <circle r="28" fill="#E3C5AE"/>
+                  <path d="M-28 0L-20 -118L20 -118L28 0Z" fill="#E3C5AE"/>
+                  <ellipse cx="-3" cy="-148" rx="34" ry="39" fill="#E3C5AE"/>
+                  <ellipse cx="30" cy="-141" rx="12" ry="19" transform="rotate(20 30 -141)" fill="#E3C5AE"/>
+                </g>
+              </g>
+              <!-- upper arm: tapered skin tube with a short sleeve -->
+              <g transform="translate(248 480) rotate(-160.2)">
+                <path d="M0 -36L163 -28A28 28 0 0 1 163 28L0 36Z" fill="#E3C5AE"/>
+                <path d="M-30 -40L100 -34Q114 0 100 34L-30 40Z" fill="#35503D"/>
+              </g>
+            </g>
+            <!-- body, cropped by the circle -->
+            <g clip-path="url(#hello-clip)">
+            <image href="assets/me.svg" width="396" height="538" transform="translate(177.8 95) scale(0.92)"/>
+          </g>
+          </svg>
+          <a class="avatar-link al-li" href="https://www.linkedin.com/in/ellailan/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <span class="al-tip">LinkedIn</span>
+          </a>
+          <a class="avatar-link al-gh" href="https://github.com/ellailan" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span class="al-tip">GitHub</span>
+          </a>
+          </div>
+        </div>
+        <div class="hello-bubbles">
+        <div class="speech-bubble">
+          <p class="card-body">Hi! My name is Ella! I'm a student at <strong>UBC</strong> in Vancouver, Canada, where I'm studying <em>Data Science</em> and <em>Economics</em>.</p>
+          <p class="card-body">In my free time you'll find me <em>snowboarding</em>, learning new riffs on the <em>electric guitar</em>, and hunting for the perfect <em>pumpkin spice latte</em>.</p>
+        </div>
+        </div>
       </div>
     </div>
   
   </div>
 </div>
 
+<!-- SCROLL CUE -->
+<div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+  <span>What I&rsquo;ve been up to recently</span>
+  <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+</div>
+
+<!-- CASE STUDY -->
+<section id="case-study">
+  <div class="case-layout">
+
+    <div class="case-visual reveal">
+      <a href="https://ellailan.github.io/seo-and-ai/#1" target="_blank" rel="noopener" class="deck" aria-label="Open the SEO and AI case study slides" tabindex="-1">
+        <span class="deck-card deck-back2"></span>
+        <span class="deck-card deck-back1"></span>
+        <span class="deck-card deck-front">
+          <!-- Thumbnail: assets/seo-and-ai.(png|jpg|jpeg|webp) (16:10 works best) -->
+          <img src="assets/seo-and-ai.png" alt="SEO and AI case study cover slide" onerror="var e=['jpg','jpeg','webp'],i=+(this.dataset.i||0);if(i<e.length){this.dataset.i=i+1;this.src='assets/seo-and-ai.'+e[i];}else{this.style.display='none';}">
+        </span>
+      </a>
+    </div>
+
+    <div class="case-text reveal reveal-delay-1">
+      <h3>A data-first SEO pipeline, powered by AI</h3>
+      <p class="case-intro">As a Data Science intern at Samsung R&amp;D, I built a pipeline that turns real Google data into blog topics for samsungknox.com.</p>
+
+      <div class="case-tabs">
+        <div class="case-tablist" role="tablist" aria-label="Case study highlights">
+          <button class="case-tab active" role="tab" id="tab-problem" aria-selected="true" aria-controls="panel-problem">The problem</button>
+          <button class="case-tab" role="tab" id="tab-build" aria-selected="false" aria-controls="panel-build" tabindex="-1">The build</button>
+          <button class="case-tab" role="tab" id="tab-ship" aria-selected="false" aria-controls="panel-ship" tabindex="-1">The ship</button>
+        </div>
+        <div class="case-panels">
+          <div class="case-panel active" role="tabpanel" id="panel-problem" aria-labelledby="tab-problem">
+            <p>Marketing was paying a contractor $70k a year to pick blog topics, but the research firm struggled to expand the seed keywords we gave them. We knew we could run something better ourselves.</p>
+          </div>
+          <div class="case-panel" role="tabpanel" id="panel-build" aria-labelledby="tab-build">
+            <p>I argued for data first, AI second. A 7-step pipeline pulls real keywords from Google&rsquo;s APIs, scores them, and groups them with k-means clustering. An AI agent then drafts blog posts from the ranked clusters.</p>
+          </div>
+          <div class="case-panel" role="tabpanel" id="panel-ship" aria-labelledby="tab-ship">
+            <p>I shipped an MVP in two days to make the case, then built a React app so non-technical teammates could use the pipeline without touching code. Next up: a version that publishes itself.</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://ellailan.github.io/seo-and-ai/#1" target="_blank" rel="noopener" class="stamp-btn clay-btn case-cta">Read the case study <span class="case-sprout" aria-hidden="true">🌱</span></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- INSTAGRAM / WIDS@UBC -->
+<section id="instagram">
+  <!-- WIDS@UBC -->
+  <div id="wids">
+  <div class="wids-inner">
+    <div class="wids-layout">
+    <div class="wids-info">
+      <h3>Leading marketing at WiDS@UBC</h3>
+      <p>Leading a team of 7 to create social media content for WiDS@UBC, connecting women in data science across the University of British Columbia.</p>
+      <p class="wids-stat">7 million impressions across a year and a half (and counting!)</p>
+      <a href="https://instagram.com/widsubc" target="_blank" rel="noopener" class="ig-cta" id="ig-cta">
+        <span class="ig-cta-inner">
+          <svg class="ig-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+          Visit @widsubc on Instagram
+        </span>
+      </a>
+    </div>
+    <div class="ig-stage">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+          <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+          <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+          <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+          <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+          <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+          <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+          <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+          <symbol id="i-plus" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></symbol>
+          <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5l5 3.5-5 3.5z"/></symbol>
+        </defs>
+      </svg>
+      <div class="ig-phone">
+        <div class="ig-topbar">
+          <svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>
+          <div class="ig-title"><span>widsubc</span><b>Posts</b></div>
+          <span class="ig-topbar-spacer"></span>
+        </div>
+        <div class="ig-scroll" id="ig-scroll" tabindex="0" aria-label="WiDS@UBC design work feed">
+          <div class="stories">
+          <button class="story" data-target="post-dsci100" aria-label="Jump to DSCI100"><span class="story-ring"><img src="portfolio/dsci100.png" alt="" loading="lazy"></span><span class="story-name">DSCI100</span></button>
+          <button class="story" data-target="post-youcode" aria-label="Jump to YouCode"><span class="story-ring"><img src="portfolio/youcode.png" alt="" loading="lazy"></span><span class="story-name">YouCode</span></button>
+          <button class="story" data-target="post-microsoft" aria-label="Jump to Microsoft"><span class="story-ring"><img src="portfolio/microsoft.png" alt="" loading="lazy"></span><span class="story-name">Microsoft</span></button>
+          <button class="story" data-target="post-tcf" aria-label="Jump to TCF"><span class="story-ring"><img src="portfolio/tcf.png" alt="" loading="lazy"></span><span class="story-name">TCF</span></button>
+          <button class="story" data-target="post-imagineday" aria-label="Jump to Imagine Day"><span class="story-ring"><img src="portfolio/imagineday.png" alt="" loading="lazy"></span><span class="story-name">Imagine Day</span></button>
+          <button class="story" data-target="post-alumnight" aria-label="Jump to AlumNight"><span class="story-ring"><img src="portfolio/alumnight.png" alt="" loading="lazy"></span><span class="story-name">AlumNight</span></button>
+          <button class="story" data-target="post-cancwic" aria-label="Jump to CAN-CWIC"><span class="story-ring"><img src="portfolio/cancwic.png" alt="" loading="lazy"></span><span class="story-name">CAN-CWIC</span></button>
+          <button class="story" data-target="post-hoka" aria-label="Jump to HOKA"><span class="story-ring"><img src="portfolio/hoka.png" alt="" loading="lazy"></span><span class="story-name">HOKA</span></button>
+          </div>
+        <article class="ig-post" id="post-dsci100">
+          <header class="ig-post-head">
+            <span class="ig-avatar" aria-hidden="true"><img src="assets/wids.png" alt="" loading="lazy"></span>
+            <div class="ig-who"><span class="ig-user">widsubc</span><span class="ig-loc">WiDS@UBC</span></div>
+            <svg class="ic ig-more" aria-hidden="true"><use href="#i-more"/></svg>
+          </header>
+          <div class="ig-media">
+            <img src="portfolio/dsci100.png" alt="DSCI 100 study social poster" loading="lazy">
+            <svg class="ig-burst" aria-hidden="true"><use href="#i-heart"/></svg>
+          </div>
+          <div class="ig-actions">
+            <button class="ig-btn ig-like" aria-pressed="false" aria-label="Like"><svg class="ic"><use href="#i-heart"/></svg></button>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-comment"/></svg>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-send"/></svg>
+            <button class="ig-btn ig-save" aria-pressed="false" aria-label="Save"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+          </div>
+        <div class="ig-views">30k views</div>
+          <p class="ig-caption"><b>widsubc</b> DSCI100 Study Social <span class="ig-meta">100+ students</span></p>
+        </article>
+        <article class="ig-post" id="post-youcode">
+          <header class="ig-post-head">
+            <span class="ig-avatar" aria-hidden="true"><img src="assets/wids.png" alt="" loading="lazy"></span>
+            <div class="ig-who"><span class="ig-user">widsubc</span><span class="ig-loc">YouCode 2026</span></div>
+            <svg class="ic ig-more" aria-hidden="true"><use href="#i-more"/></svg>
+          </header>
+          <div class="ig-media">
+            <img src="portfolio/youcode.png" alt="YouCode 2026 brand kit" loading="lazy">
+            <svg class="ig-burst" aria-hidden="true"><use href="#i-heart"/></svg>
+          </div>
+          <div class="ig-actions">
+            <button class="ig-btn ig-like" aria-pressed="false" aria-label="Like"><svg class="ic"><use href="#i-heart"/></svg></button>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-comment"/></svg>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-send"/></svg>
+            <button class="ig-btn ig-save" aria-pressed="false" aria-label="Save"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+          </div>
+          <p class="ig-caption"><b>widsubc</b> YouCode 2026 Brand Kit <span class="ig-meta">Brand kit + mascot, designed in Figma</span></p>
+        </article>
+        <article class="ig-post" id="post-microsoft">
+          <header class="ig-post-head">
+            <span class="ig-avatar" aria-hidden="true"><img src="assets/wids.png" alt="" loading="lazy"></span>
+            <div class="ig-who"><span class="ig-user">widsubc</span><span class="ig-loc">WiDS@UBC x Microsoft Vancouver</span></div>
+            <svg class="ic ig-more" aria-hidden="true"><use href="#i-more"/></svg>
+          </header>
+          <div class="ig-media">
+            <img src="portfolio/microsoft.png" alt="Microsoft office tour poster" loading="lazy">
+            <svg class="ig-burst" aria-hidden="true"><use href="#i-heart"/></svg>
+          </div>
+          <div class="ig-actions">
+            <button class="ig-btn ig-like" aria-pressed="false" aria-label="Like"><svg class="ic"><use href="#i-heart"/></svg></button>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-comment"/></svg>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-send"/></svg>
+            <button class="ig-btn ig-save" aria-pressed="false" aria-label="Save"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+          </div>
+        <div class="ig-views">28k views</div>
+          <p class="ig-caption"><b>widsubc</b> Microsoft Office Tour</p>
+        </article>
+        <article class="ig-post" id="post-tcf">
+          <header class="ig-post-head">
+            <span class="ig-avatar" aria-hidden="true"><img src="assets/wids.png" alt="" loading="lazy"></span>
+            <div class="ig-who"><span class="ig-user">widsubc</span><span class="ig-loc">Technical Career Fair</span></div>
+            <svg class="ic ig-more" aria-hidden="true"><use href="#i-more"/></svg>
+          </header>
+          <div class="ig-media">
+            <img src="portfolio/tcf.png" alt="Technical Career Fair poster" loading="lazy">
+            <svg class="ig-burst" aria-hidden="true"><use href="#i-heart"/></svg>
+          </div>
+          <div class="ig-actions">
+            <button class="ig-btn ig-like" aria-pressed="false" aria-label="Like"><svg class="ic"><use href="#i-heart"/></svg></button>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-comment"/></svg>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-send"/></svg>
+            <button class="ig-btn ig-save" aria-pressed="false" aria-label="Save"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+          </div>
+          <p class="ig-caption"><b>widsubc</b> Annual career fair promo</p>
+        </article>
+        <article class="ig-post" id="post-imagineday">
+          <header class="ig-post-head">
+            <span class="ig-avatar" aria-hidden="true"><img src="assets/wids.png" alt="" loading="lazy"></span>
+            <div class="ig-who"><span class="ig-user">widsubc</span><span class="ig-loc">Imagine Day 2025</span></div>
+            <svg class="ic ig-more" aria-hidden="true"><use href="#i-more"/></svg>
+          </header>
+          <div class="ig-media">
+            <img src="portfolio/imagineday.png" alt="WiDS at Imagine Day 2025" loading="lazy">
+            <svg class="ig-burst" aria-hidden="true"><use href="#i-heart"/></svg>
+          </div>
+          <div class="ig-actions">
+            <button class="ig-btn ig-like" aria-pressed="false" aria-label="Like"><svg class="ic"><use href="#i-heart"/></svg></button>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-comment"/></svg>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-send"/></svg>
+            <button class="ig-btn ig-save" aria-pressed="false" aria-label="Save"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+          </div>
+        <div class="ig-views">25k views</div>
+          <p class="ig-caption"><b>widsubc</b> WiDS at Imagine Day 2025 <span class="ig-meta">Welcome-back fair</span></p>
+        </article>
+        <article class="ig-post" id="post-alumnight">
+          <header class="ig-post-head">
+            <span class="ig-avatar" aria-hidden="true"><img src="assets/wids.png" alt="" loading="lazy"></span>
+            <div class="ig-who"><span class="ig-user">widsubc</span><span class="ig-loc">AlumNight 2025</span></div>
+            <svg class="ic ig-more" aria-hidden="true"><use href="#i-more"/></svg>
+          </header>
+          <div class="ig-media">
+            <img src="portfolio/alumnight.png" alt="AlumNight 2025 poster" loading="lazy">
+            <svg class="ig-burst" aria-hidden="true"><use href="#i-heart"/></svg>
+          </div>
+          <div class="ig-actions">
+            <button class="ig-btn ig-like" aria-pressed="false" aria-label="Like"><svg class="ic"><use href="#i-heart"/></svg></button>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-comment"/></svg>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-send"/></svg>
+            <button class="ig-btn ig-save" aria-pressed="false" aria-label="Save"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+          </div>
+          <p class="ig-caption"><b>widsubc</b> AlumNight 2025 <span class="ig-meta">Flagship alumni networking event</span></p>
+        </article>
+        <article class="ig-post" id="post-cancwic">
+          <header class="ig-post-head">
+            <span class="ig-avatar" aria-hidden="true"><img src="assets/wids.png" alt="" loading="lazy"></span>
+            <div class="ig-who"><span class="ig-user">widsubc</span><span class="ig-loc">CAN-CWIC 2025</span></div>
+            <svg class="ic ig-more" aria-hidden="true"><use href="#i-more"/></svg>
+          </header>
+          <div class="ig-media">
+            <img src="portfolio/cancwic.png" alt="CAN-CWIC 2025 poster" loading="lazy">
+            <svg class="ig-burst" aria-hidden="true"><use href="#i-heart"/></svg>
+          </div>
+          <div class="ig-actions">
+            <button class="ig-btn ig-like" aria-pressed="false" aria-label="Like"><svg class="ic"><use href="#i-heart"/></svg></button>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-comment"/></svg>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-send"/></svg>
+            <button class="ig-btn ig-save" aria-pressed="false" aria-label="Save"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+          </div>
+          <p class="ig-caption"><b>widsubc</b> Poster for the Canadian Women in Computing Conference</p>
+        </article>
+        <article class="ig-post" id="post-hoka">
+          <header class="ig-post-head">
+            <span class="ig-avatar" aria-hidden="true"><img src="assets/wids.png" alt="" loading="lazy"></span>
+            <div class="ig-who"><span class="ig-user">widsubc</span><span class="ig-loc">WiDS@UBC x HOKA</span></div>
+            <svg class="ic ig-more" aria-hidden="true"><use href="#i-more"/></svg>
+          </header>
+          <div class="ig-media">
+            <img src="portfolio/hoka.png" alt="WiDS@UBC x HOKA run club" loading="lazy">
+            <svg class="ig-burst" aria-hidden="true"><use href="#i-heart"/></svg>
+          </div>
+          <div class="ig-actions">
+            <button class="ig-btn ig-like" aria-pressed="false" aria-label="Like"><svg class="ic"><use href="#i-heart"/></svg></button>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-comment"/></svg>
+            <svg class="ic ig-deco" aria-hidden="true"><use href="#i-send"/></svg>
+            <button class="ig-btn ig-save" aria-pressed="false" aria-label="Save"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+          </div>
+        <div class="ig-views">31k views</div>
+          <p class="ig-caption"><b>widsubc</b> WiDS@UBC x HOKA Run Club <span class="ig-meta">Run club collab</span></p>
+        </article>
+        </div>
+        <div class="ig-tabbar" aria-hidden="true">
+          <svg class="ic"><use href="#i-home"/></svg>
+          <svg class="ic"><use href="#i-search"/></svg>
+          <svg class="ic"><use href="#i-plus"/></svg>
+          <svg class="ic"><use href="#i-play"/></svg>
+          <span class="ig-avatar ig-avatar-sm"><img src="assets/wids.png" alt=""></span>
+        </div>
+        <div class="ig-finger" id="ig-finger" aria-hidden="true">
+          <svg viewBox="-12 -12 930 1304" width="46" height="64">
+            <defs><linearGradient id="finger-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.72" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.3"/></linearGradient></defs>
+            <path fill="url(#finger-fade)" stroke="#252520" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M336 1270V1190C336 1140 312 1102 285 1082C190 1040 131 910 131 775V740C131 695 100 655 65 642A82 82 0 0 1 95 487C160 485 215 520 241 575V91A81 81 0 0 1 404 91V345A81 81 0 0 1 567 345V375A81 81 0 0 1 731 375V445A81 81 0 0 1 894 445V830C894 905 868 960 835 1005C800 1055 780 1120 780 1190V1270"/>
+            <path fill="none" stroke="#252520" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M404 345V600M567 375V600M731 445V600M241 575V680C241 745 222 775 214 800C210 812 208 825 208 835"/>
+          </svg>
+        </div>
+      </div>
+      <p class="ig-hint">Scroll the feed. Double-tap a post to like it.</p>
+    </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CASE STUDY 2: SES -->
+<section id="case-study-2">
+  <!-- SES -->
+  <div class="case-layout case-layout-rev">
+
+    <div class="case-text reveal">
+      <h3>Rewriting UBC&rsquo;s Student Engagement Survey</h3>
+      <p class="case-intro">I rewrote the Student Engagement Survey and analyzed almost 5,000 responses for the student union, turning survey data into insights for policy.</p>
+
+      <div class="case-tabs">
+        <div class="case-tablist" role="tablist" aria-label="SES highlights">
+          <button class="case-tab active" role="tab" id="tab-ses-survey" aria-selected="true" aria-controls="panel-ses-survey">The survey</button>
+          <button class="case-tab" role="tab" id="tab-ses-analysis" aria-selected="false" aria-controls="panel-ses-analysis" tabindex="-1">The analysis</button>
+          <button class="case-tab" role="tab" id="tab-ses-impact" aria-selected="false" aria-controls="panel-ses-impact" tabindex="-1">The impact</button>
+        </div>
+        <div class="case-panels">
+          <div class="case-panel active" role="tabpanel" id="panel-ses-survey" aria-labelledby="tab-ses-survey">
+            <p>I rewrote UBC&rsquo;s Student Engagement Survey from the ground up so the questions measure what the student union actually needs to know.</p>
+          </div>
+          <div class="case-panel" role="tabpanel" id="panel-ses-analysis" aria-labelledby="tab-ses-analysis">
+            <p>I analyzed almost 5,000 responses, working through the Likert-scale data to find patterns in how students engage on campus.</p>
+          </div>
+          <div class="case-panel" role="tabpanel" id="panel-ses-impact" aria-labelledby="tab-ses-impact">
+            <p>The findings went to the student union to inform policy, backed by a survey they can reuse in future years.</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://github.com/ellailan/student-engagement-survey" target="_blank" rel="noopener" class="stamp-btn clay-btn case-cta">See the project <span class="case-sprout" aria-hidden="true">🌱</span></a>
+    </div>
+
+    <div class="case-visual reveal reveal-delay-1">
+      <a href="https://github.com/ellailan/student-engagement-survey" target="_blank" rel="noopener" class="deck" aria-label="Open the SES project on GitHub" tabindex="-1">
+        <span class="deck-card deck-back2"></span>
+        <span class="deck-card deck-back1"></span>
+        <span class="deck-card deck-front">
+          <img src="assets/likertses.png" alt="Student Engagement Survey results">
+        </span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
 <!-- PROJECTS -->
 <section id="projects">
-  <div class="section-label">Recent Projects</div>
+  <div class="section-label">Other Projects</div>
 
-  <div class="featured-grid">
+  <div class="more-projects">
+  <div class="mp-wrap" id="mp-wrap">
+    <button class="mp-arrow mp-left" id="mp-left" aria-label="Show previous projects"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="mp-arrow mp-right" id="mp-right" aria-label="Show next projects"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></button>
+    <div class="projects-grid" id="mp-track">
 
-    <a href="https://github.com/ellailan/pm" target="_blank" class="project-link reveal reveal-delay-1">
+    <a href="https://github.com/ellailan/pm" target="_blank" class="project-link">
       <article class="project-card">
         <div class="project-img-wrap"><img src="assets/pm.jpg" alt="Portfolio Manager" class="project-img"></div>
         <div class="project-body">
@@ -281,7 +738,7 @@
       </article>
     </a>
 
-    <a href="https://ellailan.github.io/solar-di/" target="_blank" class="project-link reveal reveal-delay-1">
+    <a href="https://ellailan.github.io/solar-di/" target="_blank" class="project-link">
       <article class="project-card">
         <div class="project-img-wrap"><img src="assets/di.png" alt="Diagnostic Interface" class="project-img"></div>
         <div class="project-body">
@@ -292,7 +749,7 @@
       </article>
     </a>
 
-    <a href="https://github.com/ellailan/scroll-heatmap" target="_blank" class="project-link reveal reveal-delay-2">
+    <a href="https://github.com/ellailan/scroll-heatmap" target="_blank" class="project-link">
       <article class="project-card">
         <div class="project-img-wrap"><img src="assets/scrollheatmap.png" alt="Scroll Heatmap" class="project-img"></div>
         <div class="project-body">
@@ -303,23 +760,7 @@
       </article>
     </a>
 
-    <a href="https://github.com/ellailan/student-engagement-survey" target="_blank" class="project-link reveal reveal-delay-2">
-      <article class="project-card">
-        <div class="project-img-wrap"><img src="assets/likertses.png" alt="SES" class="project-img"></div>
-        <div class="project-body">
-          <span class="project-tag">analysis · surveys · policy</span>
-          <h3>The SES</h3>
-          <p>Rewrote UBC's Student Engagement Survey + analyzed almost 5000 responses for the student union.</p>
-        </div>
-      </article>
-    </a>
-
-  </div>
-
-  <p class="sub-label">More Projects</p>
-  <div class="projects-grid">
-
-    <a href="https://github.com/ellailan/dsci100-study-social" target="_blank" class="project-link reveal reveal-delay-3">
+    <a href="https://github.com/ellailan/dsci100-study-social" target="_blank" class="project-link">
       <article class="project-card">
         <div class="project-img-wrap"><img src="assets/studyslides.png" alt="Study Social" class="project-img"></div>
         <div class="project-body">
@@ -330,7 +771,7 @@
       </article>
     </a>
 
-    <a href="https://ellailan.github.io/ubc-solar-sustainability-dashboard/" target="_blank" class="project-link reveal reveal-delay-1">
+    <a href="https://ellailan.github.io/ubc-solar-sustainability-dashboard/" target="_blank" class="project-link">
       <article class="project-card">
         <div class="project-img-wrap"><img src="assets/dashboard.png" alt="Sustainability Dashboard" class="project-img"></div>
         <div class="project-body">
@@ -341,7 +782,7 @@
       </article>
     </a>
 
-  <a href="https://ellailan.github.io" target="_blank" class="project-link reveal reveal-delay-1">
+  <a href="https://ellailan.github.io" target="_blank" class="project-link">
       <article class="project-card">
         <div class="project-img-wrap"><img src="mockup.png" alt="This Website" class="project-img"></div>
         <div class="project-body">
@@ -352,7 +793,7 @@
       </article>
     </a>
 
-    <a href="https://github.com/UBC-Solar/data_analysis/tree/main" target="_blank" class="project-link reveal">
+    <a href="https://github.com/UBC-Solar/data_analysis/tree/main" target="_blank" class="project-link">
       <article class="project-card">
         <div class="project-img-wrap"><img src="assets/radiusofcurve.png" alt="UBC Solar" class="project-img"></div>
         <div class="project-body">
@@ -367,7 +808,7 @@
 
 
 
-    <a href="https://github.com/ellailan/rise-and-decide" target="_blank" class="project-link reveal reveal-delay-4">
+    <a href="https://github.com/ellailan/rise-and-decide" target="_blank" class="project-link">
       <article class="project-card">
         <div class="project-img-wrap"><img src="assets/decide.png" alt="Rise and Decide" class="project-img"></div>
         <div class="project-body">
@@ -378,53 +819,12 @@
       </article>
     </a>
 
-    <a href="https://instagram.com/widsubc" target="_blank" class="project-link reveal reveal-delay-5">
-      <article class="project-card">
-        <div class="project-img-wrap"><img src="assets/wids.png" alt="WiDS" class="project-img"></div>
-        <div class="project-body">
-          <span class="project-tag">marketing · social media · design</span>
-          <h3>WiDS-stagram</h3>
-          <p>Creating social media content for WiDS@UBC + connecting women in data science across campus.</p>
-        </div>
-      </article>
-    </a>
 
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section id="portfolio-section">
-  <div style="max-width:1100px;margin:0 auto;">
-    <div class="section-label" style="margin-top:2rem;">Recent Design Work</div>
-    <div class="portfolio-marquee-wrapper">
-      <button class="marquee-arrow marquee-arrow-left" id="marquee-left" aria-label="Scroll left">
-        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <button class="marquee-arrow marquee-arrow-right" id="marquee-right" aria-label="Scroll right">
-        <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
-      </button>
-      <div class="portfolio-marquee-track" id="marquee-track">
-        <div class="portfolio-item reveal"><img src="portfolio/dsci100.png" alt="DSCI 100"><div class="portfolio-overlay"><div class="overlay-text"><h3>DSCI100 Study Social</h3><p>30k views · 100+ students · WiDS@UBC</p></div></div></div>
-        <div class="portfolio-item reveal reveal-delay-1"><img src="portfolio/youcode.png" alt="YouCode"><div class="portfolio-overlay"><div class="overlay-text"><h3>YouCode 2026 Brand Kit</h3><p>Brand kit + mascot · Designed in Figma</p></div></div></div>
-        <div class="portfolio-item reveal reveal-delay-2"><img src="portfolio/microsoft.png" alt="Microsoft"><div class="portfolio-overlay"><div class="overlay-text"><h3>Microsoft Office Tour</h3><p>WiDS@UBC x Microsoft Vancouver · 28k views</p></div></div></div>
-        <div class="portfolio-item reveal reveal-delay-3"><img src="portfolio/tcf.png" alt="TCF"><div class="portfolio-overlay"><div class="overlay-text"><h3>Technical Career Fair</h3><p>Annual career fair promo</p></div></div></div>
-        <div class="portfolio-item reveal reveal-delay-4"><img src="portfolio/imagineday.png" alt="Imagine Day"><div class="portfolio-overlay"><div class="overlay-text"><h3>WiDS at Imagine Day 2025</h3><p>Welcome-back fair · 25k views</p></div></div></div>
-        <div class="portfolio-item reveal reveal-delay-5"><img src="portfolio/alumnight.png" alt="AlumNight"><div class="portfolio-overlay"><div class="overlay-text"><h3>AlumNight 2025</h3><p>Flagship alumni networking event</p></div></div></div>
-        <div class="portfolio-item reveal"><img src="portfolio/cancwic.png" alt="CAN-CWIC"><div class="portfolio-overlay"><div class="overlay-text"><h3>CAN-CWIC 2025</h3><p>Poster for Canadian Women in Computing Conference</p></div></div></div>
-        <div class="portfolio-item reveal reveal-delay-1"><img src="portfolio/hoka.png" alt="HOKA"><div class="portfolio-overlay"><div class="overlay-text"><h3>WiDS@UBC x HOKA Run Club</h3><p>Run club collab · 31k views</p></div></div></div>
-        <!-- Duplicated set for seamless loop -->
-        <div class="portfolio-item"><img src="portfolio/dsci100.png" alt="DSCI 100"><div class="portfolio-overlay"><div class="overlay-text"><h3>DSCI100 Study Social</h3><p>30k views · 100+ students · WiDS@UBC</p></div></div></div>
-        <div class="portfolio-item"><img src="portfolio/youcode.png" alt="YouCode"><div class="portfolio-overlay"><div class="overlay-text"><h3>YouCode 2026 Brand Kit</h3><p>Brand kit + mascot · Designed in Figma</p></div></div></div>
-        <div class="portfolio-item"><img src="portfolio/microsoft.png" alt="Microsoft"><div class="portfolio-overlay"><div class="overlay-text"><h3>Microsoft Office Tour</h3><p>WiDS@UBC x Microsoft Vancouver · 28k views</p></div></div></div>
-        <div class="portfolio-item"><img src="portfolio/tcf.png" alt="TCF"><div class="portfolio-overlay"><div class="overlay-text"><h3>Technical Career Fair</h3><p>Annual career fair promo</p></div></div></div>
-        <div class="portfolio-item"><img src="portfolio/imagineday.png" alt="Imagine Day"><div class="portfolio-overlay"><div class="overlay-text"><h3>WiDS at Imagine Day 2025</h3><p>Welcome-back fair · 25k views</p></div></div></div>
-        <div class="portfolio-item"><img src="portfolio/alumnight.png" alt="AlumNight"><div class="portfolio-overlay"><div class="overlay-text"><h3>AlumNight 2025</h3><p>Flagship alumni networking event</p></div></div></div>
-        <div class="portfolio-item"><img src="portfolio/cancwic.png" alt="CAN-CWIC"><div class="portfolio-overlay"><div class="overlay-text"><h3>CAN-CWIC 2025</h3><p>Poster for Canadian Women in Computing Conference</p></div></div></div>
-        <div class="portfolio-item"><img src="portfolio/hoka.png" alt="HOKA"><div class="portfolio-overlay"><div class="overlay-text"><h3>WiDS@UBC x HOKA Run Club</h3><p>Run club collab · 31k views</p></div></div></div>
-      </div>
     </div>
   </div>
+  </div>
 </section>
+
 
 <!-- SPROUT -->
 <div class="sprout-section">
@@ -464,7 +864,7 @@
     setTimeout(() => dot.remove(), 650);
   });
 
-  document.querySelectorAll('a,button,#sprout,.portfolio-item,.fact-chip').forEach(el => {
+  document.querySelectorAll('a,button,#sprout,.fact-chip').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
   });
@@ -487,72 +887,244 @@
     }
   });
 
-  // MARQUEE — smooth velocity-based scroll
+  // DESIGN FEED
   (function() {
-    const track = document.getElementById('marquee-track');
-    const leftBtn = document.getElementById('marquee-left');
-    const rightBtn = document.getElementById('marquee-right');
+    const feed = document.getElementById('ig-scroll');
+    if (!feed) return;
 
-    // Base auto-scroll speed (px/frame at 60fps)
-    const BASE_SPEED = 0.55;
-    // Extra velocity applied while arrow held, decays smoothly
-    let manualVel = 0;
-    const PUSH = 3.2;         // px/frame added when arrow held
-    const DECAY = 0.88;       // per-frame multiplier (friction)
-    const SNAP_THRESH = 0.02; // stop decaying below this
-
-    let pos = 0;
-    let isPaused = false;
-    let activeDir = 0; // -1 left, 0 none, 1 right
-
-    // Compute half-width of the track (one copy) for seamless loop
-    function halfWidth() {
-      return track.scrollWidth / 2;
+    function setLike(btn, on) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Unlike' : 'Like');
+    }
+    function setSave(btn, on) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Unsave' : 'Save');
     }
 
-    function tick() {
-      if (!isPaused) {
-        pos += BASE_SPEED;
-      }
+    feed.querySelectorAll('.ig-like').forEach(b => b.addEventListener('click', () => setLike(b, b.getAttribute('aria-pressed') !== 'true')));
+    feed.querySelectorAll('.ig-save').forEach(b => b.addEventListener('click', () => setSave(b, b.getAttribute('aria-pressed') !== 'true')));
 
-      // Manual nudge
-      if (activeDir !== 0) {
-        manualVel += activeDir * PUSH;
-      }
-      manualVel *= DECAY;
-      if (Math.abs(manualVel) < SNAP_THRESH) manualVel = 0;
-      pos += manualVel;
+    // Double-tap (or double-click) a photo to like it
+    feed.querySelectorAll('.ig-media').forEach(media => {
+      let last = 0;
+      media.addEventListener('pointerup', () => {
+        const now = Date.now();
+        if (now - last < 320) {
+          const post = media.closest('.ig-post');
+          setLike(post.querySelector('.ig-like'), true);
+          const burst = media.querySelector('.ig-burst');
+          burst.classList.remove('pop');
+          void burst.getBoundingClientRect();
+          burst.classList.add('pop');
+          last = 0;
+        } else {
+          last = now;
+        }
+      });
+    });
 
-      // Seamless loop
-      const hw = halfWidth();
-      if (pos >= hw) pos -= hw;
-      if (pos < 0)  pos += hw;
+    // Story circles jump to their post
+    feed.querySelectorAll('.story').forEach(s => s.addEventListener('click', () => {
+      const post = document.getElementById(s.dataset.target);
+      if (post) feed.scrollTo({ top: post.offsetTop, behavior: 'smooth' });
+    }));
 
-      track.style.transform = `translateX(${-pos}px)`;
-      requestAnimationFrame(tick);
+    // Scroll hint: finger stays until the first interaction with the feed
+    const hint = document.getElementById('ig-finger');
+    if (hint) {
+      const dismiss = () => {
+        hint.classList.add('gone');
+        ['wheel','touchstart','pointerdown','keydown'].forEach(ev => feed.removeEventListener(ev, dismiss));
+      };
+      ['wheel','touchstart','pointerdown','keydown'].forEach(ev => feed.addEventListener(ev, dismiss, { passive: true }));
     }
-    requestAnimationFrame(tick);
+  })();
 
-    // Pause on hover (only auto, not manual)
-    const wrapper = track.closest('.portfolio-marquee-wrapper');
-    wrapper.addEventListener('mouseenter', () => isPaused = true);
-    wrapper.addEventListener('mouseleave', () => { isPaused = false; activeDir = 0; manualVel = 0; });
+  // INSTAGRAM BUTTON — hearts float up on hover / click
+  (function() {
+    const cta = document.getElementById('ig-cta');
+    if (!cta || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bits = ['💗','🩷','✨','🌸','💖'];
+    let last = 0;
+    function burst() {
+      const now = Date.now();
+      if (now - last < 700) return;
+      last = now;
+      const r = cta.getBoundingClientRect();
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const el = document.createElement('span');
+          el.textContent = bits[Math.floor(Math.random() * bits.length)];
+          const x = r.left + r.width * (0.15 + Math.random() * 0.7);
+          Object.assign(el.style, {
+            position: 'fixed', left: x + 'px', top: (r.top + r.height * 0.3) + 'px',
+            fontSize: (0.9 + Math.random() * 0.9) + 'rem', pointerEvents: 'none', zIndex: '9999',
+            opacity: '0', transform: 'translate(-50%, 0) scale(0.6)',
+            transition: 'transform 1.1s ease-out, opacity 1.1s ease-out'
+          });
+          document.body.appendChild(el);
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            el.style.opacity = '1';
+            el.style.transform = `translate(calc(-50% + ${Math.random() * 40 - 20}px), -${50 + Math.random() * 40}px) scale(1) rotate(${Math.random() * 40 - 20}deg)`;
+          }));
+          setTimeout(() => { el.style.opacity = '0'; }, 650);
+          setTimeout(() => el.remove(), 1300);
+        }, i * 80);
+      }
+    }
+    cta.addEventListener('pointerenter', burst);
+    cta.addEventListener('click', burst);
+  })();
 
-    // Arrow hold-to-glide
-    function startDir(d) { activeDir = d; }
-    function stopDir()   { activeDir = 0; }
+  // MORE PROJECTS — auto marquee until an arrow is pressed, then manual
+  (function() {
+    const track = document.getElementById('mp-track');
+    const leftBtn = document.getElementById('mp-left');
+    const rightBtn = document.getElementById('mp-right');
+    if (!track) return;
 
-    leftBtn.addEventListener('mousedown',  () => startDir(-1));
-    rightBtn.addEventListener('mousedown', () => startDir(1));
-    document.addEventListener('mouseup',   stopDir);
-    leftBtn.addEventListener('mouseleave', stopDir);
-    rightBtn.addEventListener('mouseleave', stopDir);
+    const originals = Array.from(track.children);
+    let clones = [];
+    let manual = false, hovering = false, visible = true;
+    let pos = 0, last = 0;
+    const SPEED = 20; // px per second
 
-    // cursor hovering
-    [leftBtn, rightBtn].forEach(el => {
+    function hoverCursor(el) {
       el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
       el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+    }
+    [leftBtn, rightBtn].forEach(hoverCursor);
+
+    function buildClones() {
+      clones = originals.map(el => {
+        const c = el.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.tabIndex = -1;
+        c.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+        track.appendChild(c);
+        hoverCursor(c);
+        return c;
+      });
+    }
+    function loopWidth() { return clones[0].offsetLeft - originals[0].offsetLeft; }
+
+    function updateArrows() {
+      if (!manual) { leftBtn.disabled = false; rightBtn.disabled = false; return; }
+      const max = track.scrollWidth - track.clientWidth;
+      leftBtn.disabled = track.scrollLeft <= 10;
+      rightBtn.disabled = track.scrollLeft >= max - 10;
+    }
+
+    function goManual() {
+      if (manual) return;
+      manual = true;
+      const lw = loopWidth();
+      const p = lw ? track.scrollLeft % lw : 0;
+      clones.forEach(c => c.remove());
+      clones = [];
+      track.classList.add('manual');
+      track.scrollLeft = p;
+      updateArrows();
+    }
+
+    function step(now) {
+      if (manual) return;
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      if (!hovering && visible) {
+        pos += SPEED * dt;
+        const lw = loopWidth();
+        if (pos >= lw) pos -= lw;
+        track.scrollLeft = pos;
+      } else {
+        pos = track.scrollLeft; // stay in sync while paused
+      }
+      requestAnimationFrame(step);
+    }
+
+    function nudge(dir) {
+      goManual();
+      const card = originals[0];
+      const stepPx = card.offsetWidth + 24;
+      track.scrollBy({ left: dir * stepPx, behavior: 'smooth' });
+    }
+    leftBtn.addEventListener('click', () => nudge(-1));
+    rightBtn.addEventListener('click', () => nudge(1));
+    track.addEventListener('scroll', updateArrows, { passive: true });
+
+    // Other ways of taking control also end the auto-scroll
+    track.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) goManual(); }, { passive: true });
+    track.addEventListener('touchstart', goManual, { passive: true });
+    track.addEventListener('focusin', goManual);
+
+    track.addEventListener('mouseenter', () => hovering = true);
+    track.addEventListener('mouseleave', () => hovering = false);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(track);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      manual = true; track.classList.add('manual'); updateArrows();
+    } else {
+      buildClones();
+      requestAnimationFrame(t => { last = t; requestAnimationFrame(step); });
+    }
+    window.addEventListener('resize', updateArrows);
+  })();
+
+  // CASE STUDIES — tabs with auto-advance until the visitor takes over
+  document.querySelectorAll('.case-tabs').forEach(function(wrap) {
+    const tabs = Array.from(wrap.querySelectorAll('.case-tab'));
+    const panels = Array.from(wrap.querySelectorAll('.case-panel'));
+    const DELAY = 7000;
+    let idx = 0, timer = null, userTookOver = false;
+
+    function show(i, focus) {
+      idx = i;
+      tabs.forEach((t, n) => {
+        const on = n === i;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[n].classList.toggle('active', on);
+      });
+      if (focus) tabs[i].focus();
+      // restart the progress bar animation
+      wrap.classList.remove('auto'); void wrap.offsetWidth;
+      if (!userTookOver) wrap.classList.add('auto');
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (userTookOver) return;
+      timer = setTimeout(() => { show((idx + 1) % tabs.length); schedule(); }, DELAY);
+    }
+    function takeOver() {
+      userTookOver = true; clearTimeout(timer); wrap.classList.remove('auto');
+    }
+
+    tabs.forEach((t, n) => {
+      t.addEventListener('click', () => { takeOver(); show(n); });
+      t.addEventListener('keydown', e => {
+        const k = e.key;
+        if (k !== 'ArrowRight' && k !== 'ArrowLeft') return;
+        e.preventDefault(); takeOver();
+        show((idx + (k === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length, true);
+      });
     });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver(es => {
+        if (es[0].isIntersecting && !userTookOver) { io.disconnect(); show(0); schedule(); }
+      }, { threshold: 0.5 });
+      io.observe(wrap);
+    }
+  });
+
+  // SCROLL CUE — fades out as soon as the page is scrolled
+  (function(){
+    const cue = document.getElementById('scroll-cue');
+    if (!cue) return;
+    function check(){ cue.classList.toggle('gone', window.scrollY > 30); }
+    window.addEventListener('scroll', check, { passive: true });
+    check();
   })();
 
   // SCROLL REVEAL
